@@ -2568,7 +2568,7 @@ There are a number of other language servers for Python so if you find that
 documentation]] to try the others!
 
 
-#+begin_src
+#+begin_src emacs-lisp
   (use-package python-mode
     :ensure t
     :hook (python-mode . lsp-deferred)
@@ -2586,10 +2586,19 @@ documentation]] to try the others!
 
     ;; Optional: Additional configuration for Python (using pyls or other server)
   (use-package lsp-pyright
-    :ensure t
-    :hook (python-mode . (lambda ()
-                           (require 'lsp-pyright)
-                           (lsp))))
+  :ensure t
+  :hook (python-mode . (lambda ()
+                         (require 'lsp-pyright)
+                         (lsp-deferred)))
+  :config
+  ;; Use basedpyright instead of pyright
+  (setq lsp-pyright-langserver-command "basedpyright"))
+
+;; (use-package lsp-pyright
+;;     :ensure t
+;;     :hook (python-mode . (lambda ()
+;;                            (require 'lsp-pyright)
+;;                            (lsp))))
 
 #+end_src
 

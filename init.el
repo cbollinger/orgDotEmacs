@@ -1101,6 +1101,37 @@ See `org-latex-format-headline-function' for details."
     (setq coffee-args-compile '("-c" "-m")) ;; generating sourcemap file
     (add-hook 'coffee-after-compile-hook 'sourcemap-goto-corresponding-point))
 
+  (use-package python-mode
+    :ensure t
+    :hook (python-mode . lsp-deferred)
+    :custom
+    ;; NOTE: Set these if Python 3 is called "python3" on your system!
+    (python-shell-interpreter "python3")
+    (dap-python-executable "python3")
+    (dap-python-debugger 'debugpy)
+    :config
+    (setq py-python-command "python3")
+
+    ;; (require 'dap-python)
+    ;; (setq dap-python-debugger 'debugpy)
+    )
+
+    ;; Optional: Additional configuration for Python (using pyls or other server)
+  (use-package lsp-pyright
+  :ensure t
+  :hook (python-mode . (lambda ()
+                         (require 'lsp-pyright)
+                         (lsp-deferred)))
+  :config
+  ;; Use basedpyright instead of pyright
+  (setq lsp-pyright-langserver-command "basedpyright"))
+
+;; (use-package lsp-pyright
+;;     :ensure t
+;;     :hook (python-mode . (lambda ()
+;;                            (require 'lsp-pyright)
+;;                            (lsp))))
+
   (use-package pyvenv
     :after python-mode
     :config
